@@ -9,12 +9,31 @@
 
 ```bash
 npm install     # 처음 한 번만 (react, react-router-dom, vite 설치)
-npm run dev     # 개발 서버 실행 → 브라우저에서 http://localhost:5173 이 열려요
+npm run dev     # 개발 서버 실행 → http://localhost:5173/abouttrip-web/
 ```
 
 - 파일을 고치고 저장하면 브라우저가 바로 바뀌어요.
 - `npm run build` → `dist/` 폴더에 배포용 파일이 만들어지고, `npm run preview`로 확인할 수 있어요.
 - `dist/index.html`을 더블클릭해서 여는 방식(file://)으로는 동작하지 않아요. 꼭 `npm run dev` 또는 `npm run preview`로 열어주세요.
+
+## 구글 지도 연결
+
+키가 없으면 지금처럼 그림 지도가 나오고, 키를 넣으면 실제 구글 지도에 핀과 동선이 표시돼요.
+
+1. [Google Cloud Console](https://console.cloud.google.com/)에서 프로젝트를 만들고 결제 계정을 연결해요.
+2. **API 및 서비스 → 라이브러리**에서 **Maps JavaScript API**를 사용 설정해요.
+3. **사용자 인증 정보 → API 키 만들기**로 키를 만든 뒤, 꼭 제한을 걸어요.
+   - 애플리케이션 제한: 웹사이트 → `http://localhost:5173/*`, `https://jhnxk.github.io/*`
+   - API 제한: Maps JavaScript API
+4. 로컬: `.env.example`을 복사해 `.env.local`을 만들고 `VITE_GOOGLE_MAPS_API_KEY=발급받은키`를 넣은 뒤 `npm run dev`를 다시 실행해요.
+5. 배포: GitHub 저장소 **Settings → Secrets and variables → Actions → New repository secret**에서 이름 `GOOGLE_MAPS_API_KEY`로 키를 등록하고 push하면 돼요.
+
+- 웹사이트에 쓰는 지도 키는 브라우저에서 보일 수밖에 없어요. 그래서 3번의 도메인 제한이 중요해요.
+- `.env.local`은 `.gitignore`에 들어 있어 GitHub에 올라가지 않아요.
+- 핀 모양은 고급 마커(Advanced Marker)를 써서 Map ID가 필요해요. 비워두면 구글 테스트용 `DEMO_MAP_ID`를 쓰고, 정식으로는 Cloud Console의 지도 관리에서 Map ID를 만들어 `VITE_GOOGLE_MAPS_MAP_ID`(배포는 `GOOGLE_MAPS_MAP_ID` 시크릿)에 넣어요.
+- 장소 좌표는 `src/data.js`의 `COORDS`에 있어요. 대략적인 값이라, 구글 지도에서 장소를 우클릭해 나오는 좌표로 바꾸면 정확해져요.
+
+관련 파일: `src/lib/googleMaps.js`(스크립트 불러오기), `src/components/GoogleMap.jsx`(지도·핀·동선), `src/components/MiniMap.jsx`, `src/pages/MapPage.jsx`
 
 ## 화면 주소
 

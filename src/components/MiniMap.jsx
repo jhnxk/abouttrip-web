@@ -1,8 +1,21 @@
 import { CATEGORY } from '../data.js';
+import GoogleMap from './GoogleMap.jsx';
 
-// 간단한 그림 지도. places 의 x, y(0~100%) 위치에 번호 핀을 찍고 순서대로 점선을 잇는다.
-// 실제 서비스에서는 카카오맵/네이버지도 API 컴포넌트로 바꾸면 됩니다.
+// 루트 지도. 구글 지도 키가 있으면 실제 구글 지도에 번호 핀과 동선을 그리고,
+// 키가 없거나 불러오지 못하면 기존 그림 지도(DrawnMap)를 보여준다.
 export default function MiniMap({ places, height = 260, labels = false, colorByCategory = false, children }) {
+  return (
+    <GoogleMap
+      places={places} mode="route" labels={labels} colorByCategory={colorByCategory} height={height}
+      fallback={<DrawnMap places={places} height={height} labels={labels} colorByCategory={colorByCategory}>{children}</DrawnMap>}
+    >
+      {children}
+    </GoogleMap>
+  );
+}
+
+// 그림 지도. places 의 x, y(0~100%) 위치에 번호 핀을 찍고 순서대로 점선을 잇는다.
+export function DrawnMap({ places, height = 260, labels = false, colorByCategory = false, children }) {
   const points = places.map((p) => `${p.x},${p.y}`).join(' ');
   return (
     <div className="map" style={{ height }}>

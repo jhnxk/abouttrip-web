@@ -4,6 +4,7 @@ import { useApp } from '../context/AppContext.jsx';
 import { COMMENTS, ROUTES, getRoute } from '../data.js';
 import MiniMap from '../components/MiniMap.jsx';
 import Photo, { Avatar } from '../components/Photo.jsx';
+import Lightbox from '../components/Lightbox.jsx';
 import { BoltIcon, BookmarkIcon, CommentIcon, HeartIcon, ShareIcon } from '../components/Icons.jsx';
 
 export default function RouteDetail() {
@@ -16,6 +17,7 @@ export default function RouteDetail() {
   const [following, setFollowing] = useState(false);
   const [comments, setComments] = useState(COMMENTS);
   const [draft, setDraft] = useState('');
+  const [zoom, setZoom] = useState(null); // 크게 보고 있는 사진 번호 (없으면 null)
 
   if (!route) return <Navigate to="/explore" replace />;
 
@@ -43,16 +45,29 @@ export default function RouteDetail() {
       <div className="layout-2col">
         <main>
           <div className="gallery">
-            <Photo tone={route.tone} label={`사진 · ${route.photo}`} />
-            <Photo tone="#D5E3EC" label={`사진 · ${route.places[0]?.name}`} />
-            <Photo tone="#E8D9C7" label="영상 · 1:24"><span className="photo__badge" style={{ left: 'auto', right: 10, top: 10, background: 'var(--ink)', color: '#fff' }}>+12</span></Photo>
+            {route.images ? (
+              <>
+                {route.images.slice(0, 3).map((src, i) => (
+                  <button key={src} type="button" className="gallery__btn" aria-label={`사진 ${i + 1} 크게 보기`} onClick={() => setZoom(i)}>
+                    <Photo tone={route.tone} src={src} alt="" />
+                  </button>
+                ))}
+              </>
+            ) : (
+              <>
+                <Photo tone={route.tone} label={`사진 · ${route.photo}`} />
+                <Photo tone="#D5E3EC" label={`사진 · ${route.places[0]?.name}`} />
+                <Photo tone="#E8D9C7" label="영상 · 1:24"><span className="photo__badge" style={{ left: 'auto', right: 10, top: 10, background: 'var(--ink)', color: '#fff' }}>+12</span></Photo>
+              </>
+            )}
           </div>
+          {zoom !== null && <Lightbox images={route.images} index={zoom} onChange={setZoom} onClose={() => setZoom(null)} />}
 
           <div className="row wrap" style={{ justifyContent: 'space-between', gap: 12 }}>
             <div className="row" style={{ gap: 12 }}>
               <Avatar initial={route.initial} tone={route.authorTone} size={48} />
               <div className="stack" style={{ gap: 2 }}>
-                <strong>{route.author} {route.creator && <span className="badge badge--teal" style={{ marginLeft: 4, borderRadius: 6, padding: '2px 6px' }}>크리에이터</span>}</strong>
+                <strong>{route.author} {route.creator && <span className="badge badge--teal" style={{ marginLeft: 4, borderRadius: 6, padding: '2px 6px' }}>{route.official ? '공식' : '크리에이터'}</span>}</strong>
                 <span className="small muted">{route.visited}</span>
               </div>
             </div>
@@ -93,7 +108,7 @@ export default function RouteDetail() {
                     <div className="stack" style={{ flex: '1 1 240px', minWidth: 0, gap: 4 }}>
                       <div className="row wrap" style={{ gap: 8 }}><strong>{pl.name}</strong><span className="badge" style={{ background: 'var(--chip)', color: 'var(--ink-3)', borderRadius: 6, padding: '2px 8px' }}>{pl.cat}</span></div>
                       {pl.memo && <span style={{ fontSize: 14, color: 'var(--muted)', lineHeight: 1.6 }}>{pl.memo}</span>}
-                      <span style={{ fontSize: 12 }} className="muted">{pl.day ? `DAY ${pl.day} · ` : ''}머문 시간 {pl.stay}</span>
+                      <span style={{ fontSize: 12 }} className="muted">{pl.day ? `DAY ${pl.day} · ` : ''}머문 시간 {pl.stay}{pl.addr ? ` · ${pl.addr}` : ''}</span>
                     </div>
                     <Link to={`/map?place=${encodeURIComponent(pl.name)}`} className="bold" style={{ fontSize: 14, textDecoration: 'none', whiteSpace: 'nowrap' }}>지도에서 보기</Link>
                   </div>
@@ -144,7 +159,7 @@ export default function RouteDetail() {
             <strong>비슷한 루트</strong>
             {similar.map((s) => (
               <Link key={s.id} to={`/routes/${s.id}`} className="row" style={{ gap: 12, textDecoration: 'none', color: 'var(--ink)' }}>
-                <Photo tone={s.tone} height={56} className="thumb" />
+                <Photo tone={s.tone} src={s.images?.[0]} height={56} className="thumb" />
                 <span className="stack" style={{ gap: 2, minWidth: 0 }}><strong style={{ fontSize: 14 }}>{s.title}</strong><span style={{ fontSize: 12 }} className="muted">{s.author} · {s.places.length}곳</span></span>
               </Link>
             ))}

@@ -3,10 +3,11 @@ import { Link, useNavigate } from 'react-router-dom';
 import { useApp } from '../context/AppContext.jsx';
 import { ROUTES, CREATORS, STEPS, getRoute } from '../data.js';
 import MiniMap from '../components/MiniMap.jsx';
-import Photo, { Avatar } from '../components/Photo.jsx';
+import Photo, { Avatar, asset } from '../components/Photo.jsx';
 import { BoltIcon, BookmarkIcon, SearchIcon } from '../components/Icons.jsx';
 
 const CHIPS = [
+  { label: '용인 명수당 단풍', region: '경기' },
   { label: '서울 맛집·카페 투어', region: '서울' },
   { label: '강원도 바다 여행', region: '강원' },
   { label: '제주 감성 여행', region: '제주' },
@@ -83,8 +84,9 @@ export default function Home() {
           {popular.map((r) => (
             <article key={r.id} className="card route-card">
               <Link to={`/routes/${r.id}`} className="photo" style={{ background: r.tone, height: 190 }}>
+                {r.images && <img className="photo__img" src={asset(r.images[0])} alt="" loading="lazy" />}
                 <span className="photo__badge">루트 · {r.places.length}곳</span>
-                <span className="photo__label">사진 · {r.photo}</span>
+                {!r.images && <span className="photo__label">사진 · {r.photo}</span>}
               </Link>
               <div className="route-card__body">
                 <span className="small teal bold">{r.region}</span>
@@ -112,7 +114,7 @@ export default function Home() {
                   <Avatar initial={c.initial} tone={c.tone} size={48} />
                   <div className="stack" style={{ gap: 2 }}><strong>{c.name}</strong><span className="small muted">{c.tag}</span></div>
                 </div>
-                <Photo tone={c.tone} height={120} label="대표 사진" className="thumb" />
+                <Photo tone={c.tone} src={c.image} height={120} label={c.image ? undefined : '대표 사진'} className="thumb" />
                 <div className="bold" style={{ fontSize: 16, lineHeight: 1.4 }}>{c.course}</div>
                 <span className="small teal bold">코스 보기 →</span>
               </Link>

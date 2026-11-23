@@ -8,6 +8,15 @@ import { BoltIcon, ChevronDown, ChevronUp, PlayIcon, PlusIcon, TrashIcon, WalkIc
 
 // 두 장소 사이 거리로 대략적인 이동 시간을 계산 (실제로는 길찾기 API 결과를 쓰면 됨)
 function legOf(a, b) {
+  // 좌표가 있으면 실제 거리(km)로 계산
+  if ([a.lat, a.lng, b.lat, b.lng].every((v) => typeof v === 'number')) {
+    const R = 6371, rad = (v) => (v * Math.PI) / 180;
+    const h = Math.sin(rad(b.lat - a.lat) / 2) ** 2 + Math.cos(rad(a.lat)) * Math.cos(rad(b.lat)) * Math.sin(rad(b.lng - a.lng) / 2) ** 2;
+    const km = 2 * R * Math.asin(Math.sqrt(h)) * 1.3; // 직선거리 × 1.3 ≈ 실제 이동거리
+    if (km < 1.5) { const mins = Math.max(3, Math.round((km / 4.5) * 60)); return { mins, text: `도보 ${mins}분` }; }
+    if (km < 15) { const mins = Math.round((km / 18) * 60) + 8; return { mins, text: `지하철·버스 ${mins}분` }; }
+    const mins = Math.round((km / 50) * 60) + 5; return { mins, text: `차량 ${mins}분` };
+  }
   const d = Math.hypot(a.x - b.x, a.y - b.y);
   const mins = Math.round(d * 0.5) + 4;
   return { mins, text: (d > 32 ? '지하철·버스 ' : '도보 ') + mins + '분' };
@@ -35,7 +44,8 @@ export default function MyTrip() {
   const remove = (id) => setDayPlaces(current, list.filter((x) => x.id !== id));
 
   const allIds = new Set(Object.values(trip.days).flat().map((x) => x.id));
-  const suggestions = SUGGESTIONS.filter((s) => !allIds.has(s.id));
+  const hasRegionSuggestions = SUGGESTIONS.some((s) => s.region === trip.region);
+  const suggestions = SUGGESTIONS.filter((s) => s.region === trip.region && !allIds.has(s.id));
 
   let total = 0;
   const legs = list.map((p, i) => {
@@ -109,7 +119,7 @@ export default function MyTrip() {
 
           <button type="button" className="add-btn" onClick={() => navigate('/map')}><PlusIcon />지도에서 장소 찾아 추가</button>
 
-          <div className="stack" style={{ background: 'var(--teal-softer)', borderRadius: 16, padding: 16, gap: 10 }}>
+          {hasRegionSuggestions && <div className="stack" style={{ background: 'var(--teal-softer)', borderRadius: 16, padding: 16, gap: 10 }}>
             <strong className="teal" style={{ fontSize: 14 }}>동선 근처 추천 장소</strong>
             {suggestions.map((s) => (
               <div key={s.id} className="row" style={{ gap: 10 }}>
@@ -119,7 +129,7 @@ export default function MyTrip() {
               </div>
             ))}
             {suggestions.length === 0 && <span className="small" style={{ color: 'var(--muted)' }}>추천 장소를 모두 추가했어요.</span>}
-          </div>
+          </div>}
         </section>
 
         <main className="map-area">

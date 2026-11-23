@@ -8,9 +8,82 @@ export const CATEGORY = {
   숙소: { color: '#3B4A9A', short: '숙' },
 };
 
-const p = (name, cat, x, y, tone, extra = {}) => ({ id: name, name, cat, x, y, tone, ...extra });
+// 장소 이름 → 구글 지도 좌표(위도 lat, 경도 lng).
+// 대략적인 위치라서, 정확히 맞추려면 구글 지도에서 장소를 우클릭 → 좌표를 복사해 바꿔주세요.
+// (x, y 는 구글 지도 키가 없을 때 보여주는 그림 지도용 위치 0~100%)
+export const COORDS = {
+  // 용인 명수당 코스 (aboutTrip 인스타그램 게시물)
+  '한국외대 글로벌캠퍼스 명수당': { lat: 37.3390, lng: 127.2701 },
+  '엄마손칼국수 엄칼': { lat: 37.3359, lng: 127.2515 },
+  '로텐토르테': { lat: 37.3353, lng: 127.2556 },
+  '올댓Allthat 생크림카스테라': { lat: 37.3366, lng: 127.2502 },
+  // 부산
+  '해운대 해수욕장': { lat: 35.1587, lng: 129.1604 },
+  '해리단길 브런치 카페': { lat: 35.1650, lng: 129.1585 },
+  '해리단길 카페': { lat: 35.1650, lng: 129.1585 },
+  '동백섬 누리마루': { lat: 35.1530, lng: 129.1527 },
+  '동백섬': { lat: 35.1530, lng: 129.1527 },
+  '광안리 해변': { lat: 35.1532, lng: 129.1187 },
+  '민락동 횟집 골목': { lat: 35.1555, lng: 129.1330 },
+  '민락동 횟집': { lat: 35.1555, lng: 129.1330 },
+  '민락 루프탑 카페': { lat: 35.1565, lng: 129.1310 },
+  '수영 돼지국밥': { lat: 35.1660, lng: 129.1150 },
+  '광안 오션 스테이': { lat: 35.1545, lng: 129.1170 },
+  '해동용궁사': { lat: 35.1883, lng: 129.2233 },
+  '흰여울문화마을': { lat: 35.0780, lng: 129.0450 },
+  // 서울
+  '성수 대림창고': { lat: 37.5418, lng: 127.0565 },
+  '연무장길 소품샵': { lat: 37.5425, lng: 127.0575 },
+  '성수 베이커리': { lat: 37.5440, lng: 127.0560 },
+  '서울숲': { lat: 37.5444, lng: 127.0374 },
+  '서울숲 카페': { lat: 37.5435, lng: 127.0410 },
+  '뚝섬 한강공원': { lat: 37.5292, lng: 127.0699 },
+  '광장시장': { lat: 37.5701, lng: 126.9996 },
+  '익선동 한옥거리': { lat: 37.5743, lng: 126.9898 },
+  '종로 칼국수': { lat: 37.5710, lng: 126.9920 },
+  '청계천': { lat: 37.5693, lng: 126.9784 },
+  // 제주
+  '함덕해변': { lat: 33.5434, lng: 126.6697 },
+  '월정리 카페거리': { lat: 33.5563, lng: 126.7959 },
+  '세화 해변': { lat: 33.5254, lng: 126.8597 },
+  '성산일출봉': { lat: 33.4590, lng: 126.9424 },
+  '섭지코지': { lat: 33.4240, lng: 126.9306 },
+  '새별오름': { lat: 33.3660, lng: 126.3570 },
+  '협재해변': { lat: 33.3940, lng: 126.2390 },
+  '애월 카페거리': { lat: 33.4630, lng: 126.3100 },
+  '곽지해변': { lat: 33.4500, lng: 126.3050 },
+  // 강원
+  '양양 서피비치': { lat: 38.0300, lng: 128.7140 },
+  '양양 물회집': { lat: 38.0750, lng: 128.6280 },
+  '강릉 안목해변 카페': { lat: 37.7720, lng: 128.9480 },
+  '경포대': { lat: 37.7955, lng: 128.8968 },
+  // 오사카
+  '구로몬 시장': { lat: 34.6655, lng: 135.5065 },
+  '도톤보리': { lat: 34.6687, lng: 135.5013 },
+  '신세카이': { lat: 34.6525, lng: 135.5063 },
+  '오사카성': { lat: 34.6873, lng: 135.5262 },
+  '우메다 라멘 골목': { lat: 34.7025, lng: 135.4959 },
+};
+
+const withCoords = (pl) => ({ ...(COORDS[pl.name] || {}), ...pl });
+const p = (name, cat, x, y, tone, extra = {}) => withCoords({ id: name, name, cat, x, y, tone, ...extra });
 
 export const ROUTES = [
+  {
+    id: 'yongin-myungsudang', kind: '루트', region: '경기', title: '용인 명수당 단풍 데이트 코스',
+    author: '@abouttrip26', initial: 'A', authorTone: '#D6E7CF', creator: true, official: true,
+    likes: 3, saves: '0', tone: '#E9C9A3', photo: '명수당 단풍',
+    images: ['images/myungsudang-1.jpg', 'images/myungsudang-2.jpg', 'images/myungsudang-3.jpg'],
+    days: '반나절', move: '도보', visited: '2026년 11월 · aboutTrip 인스타그램 게시물',
+    desc: '애버랜드에서 20분 거리, 용인에서 만날 수 있는 한국의 캐나다. 지금 아니면 못 보는 명수당 단풍을 보고, 근처 칼국수와 디저트까지 이어지는 데이트 코스예요. 한국외대 글로벌캠퍼스 교내 주차 예약 안내는 인스타그램 프로필 링크를 확인해주세요.',
+    tags: ['용인여행', '명수당', '단풍', '데이트코스', '한국의캐나다'],
+    places: [
+      p('한국외대 글로벌캠퍼스 명수당', '관광지', 22, 62, '#E9C9A3', { stay: '1시간', memo: '경기 용인시 처인구 모현읍 왕산리 명수당 · 호수와 단풍이 어우러진 \'한국의 캐나다\'', addr: '경기 용인시 처인구 모현읍 왕산리 명수당' }),
+      p('엄마손칼국수 엄칼', '맛집', 48, 34, '#F1D4C8', { stay: '1시간', memo: '들깨 칼국수부터 야채전까지 따뜻하게 즐길 수 있는 곳', addr: '경기 용인시 처인구 모현읍 왕산리 794-10' }),
+      p('로텐토르테', '카페', 66, 50, '#EADFCB', { stay: '40분', memo: '갓 구운 수제 케이크를 즐길 수 있는 곳 (12월 12일부터 영업 종료 예정)', addr: '경기 용인시 처인구 모현읍 왕산리 490' }),
+      p('올댓Allthat 생크림카스테라', '카페', 82, 28, '#F4DCD1', { stay: '30분', memo: '생크림 카스테라와 아이스크림 브륄레가 대표 메뉴인 베이커리', addr: '경기 용인시 처인구 모현읍 왕산리 794-2' }),
+    ],
+  },
   {
     id: 'busan-sea', kind: '루트', region: '부산', title: '부산 1박 2일 바다 코스',
     author: '@바다보러가자', initial: '바', authorTone: '#CBE0E8', creator: true,
@@ -128,6 +201,7 @@ export const ROUTES = [
 export const getRoute = (id) => ROUTES.find((r) => r.id === id);
 
 export const CREATORS = [
+  { initial: 'A', name: '@abouttrip26', tag: 'aboutTrip 공식', course: '용인 명수당 단풍 데이트 코스', tone: '#D6E7CF', routeId: 'yongin-myungsudang', image: 'images/myungsudang-1.jpg' },
   { initial: '바', name: '@바다보러가자', tag: '바다·해변 여행', course: '부산 해안선 따라 1박 2일', tone: '#CBE0E8', routeId: 'busan-sea' },
   { initial: '먹', name: '@먹고또먹고', tag: '맛집 크리에이터', course: '오사카 현지인 맛집 9곳', tone: '#F4DCD1', routeId: 'osaka-food' },
   { initial: '귤', name: '@귤밭여행', tag: '제주 감성 여행', course: '제주 동쪽 숨은 카페 코스', tone: '#D6E7CF', routeId: 'jeju-east' },
@@ -142,22 +216,33 @@ export const STEPS = [
   { n: 5, title: '여행 시작', desc: '선택한 루트를 따라 이동하고, 상황에 맞게 경로를 바꿔요' },
 ];
 
-// 지도 화면(부산 해운대·광안리 일대) 장소
-export const MAP_PLACES = [
-  { id: 'haeundae', name: '해운대 해수욕장', cat: '관광지', x: 74, y: 22, addr: '해운대구 우동', hours: '상시 개방', quote: '아침 산책하기 제일 좋은 시간은 7시!', posts: 312, routes: 88, tone: '#BFD9E2', routeId: 'busan-sea' },
-  { id: 'haeridan', name: '해리단길 카페', cat: '카페', x: 62, y: 14, addr: '해운대구 우동', hours: '10:00–21:00', quote: '창가 자리 브런치 강추', posts: 96, routes: 31, tone: '#E8D9C7', routeId: 'busan-sea' },
-  { id: 'dongbaek', name: '동백섬', cat: '관광지', x: 56, y: 40, addr: '해운대구 우동', hours: '상시 개방', quote: '광안대교 뷰 포인트 숨은 명소', posts: 140, routes: 52, tone: '#CFE2C8', routeId: 'busan-sea' },
-  { id: 'gwangalli', name: '광안리 해변', cat: '관광지', x: 40, y: 56, addr: '수영구 광안동', hours: '상시 개방', quote: '해 지고 나서 다리 조명 꼭 보세요', posts: 421, routes: 104, tone: '#C9DCEB', routeId: 'busan-sea' },
-  { id: 'millak', name: '민락동 횟집', cat: '맛집', x: 48, y: 30, addr: '수영구 민락동', hours: '11:00–23:00', quote: '2층 오션뷰 자리에서 모둠회', posts: 77, routes: 24, tone: '#F1D4C8', routeId: 'busan-sea' },
-  { id: 'gukbap', name: '수영 돼지국밥', cat: '맛집', x: 26, y: 34, addr: '수영구 수영동', hours: '24시간', quote: '해장으로 완벽', posts: 58, routes: 19, tone: '#F4DCD1', routeId: 'busan-sea' },
-  { id: 'hotel', name: '광안 오션 스테이', cat: '숙소', x: 32, y: 48, addr: '수영구 광안동', hours: '체크인 15:00', quote: '오션뷰 객실에서 야경 감상', posts: 34, routes: 12, tone: '#D9DDF0', routeId: 'huinnyeoul' },
-  { id: 'rooftop', name: '민락 루프탑 카페', cat: '카페', x: 52, y: 22, addr: '수영구 민락동', hours: '11:00–22:00', quote: '노을 질 때 루프탑 최고', posts: 63, routes: 17, tone: '#EADFCB', routeId: 'busan-sea' },
+// 지도 화면에서 고를 수 있는 지역
+export const MAP_AREAS = [
+  { id: 'busan', label: '부산 해운대·광안리' },
+  { id: 'yongin', label: '용인 명수당 일대' },
 ];
 
+// 지도 화면 장소 (area = 위 지역 id)
+export const MAP_PLACES = [
+  { id: 'myungsudang', area: 'yongin', name: '한국외대 글로벌캠퍼스 명수당', cat: '관광지', x: 22, y: 62, addr: '용인시 처인구 모현읍 왕산리', hours: '상시 개방 · 교내 주차 사전 예약', quote: '지금 아니면 못 보는 한국의 캐나다', posts: 1, routes: 1, tone: '#E9C9A3', image: 'images/myungsudang-2.jpg', routeId: 'yongin-myungsudang' },
+  { id: 'eomkal', area: 'yongin', name: '엄마손칼국수 엄칼', cat: '맛집', x: 48, y: 34, addr: '용인시 처인구 모현읍 왕산리 794-10', hours: '영업시간 확인 필요', quote: '들깨 칼국수부터 야채전까지 따뜻하게', posts: 1, routes: 1, tone: '#F1D4C8', routeId: 'yongin-myungsudang' },
+  { id: 'rotentorte', area: 'yongin', name: '로텐토르테', cat: '카페', x: 66, y: 50, addr: '용인시 처인구 모현읍 왕산리 490', hours: '12월 12일부터 영업 종료 예정', quote: '갓 구운 수제 케이크', posts: 1, routes: 1, tone: '#EADFCB', routeId: 'yongin-myungsudang' },
+  { id: 'allthat', area: 'yongin', name: '올댓Allthat 생크림카스테라', cat: '카페', x: 82, y: 28, addr: '용인시 처인구 모현읍 왕산리 794-2', hours: '영업시간 확인 필요', quote: '생크림 카스테라와 아이스크림 브륄레', posts: 1, routes: 1, tone: '#F4DCD1', routeId: 'yongin-myungsudang' },
+  { id: 'haeundae', area: 'busan', name: '해운대 해수욕장', cat: '관광지', x: 74, y: 22, addr: '해운대구 우동', hours: '상시 개방', quote: '아침 산책하기 제일 좋은 시간은 7시!', posts: 312, routes: 88, tone: '#BFD9E2', routeId: 'busan-sea' },
+  { id: 'haeridan', area: 'busan', name: '해리단길 카페', cat: '카페', x: 62, y: 14, addr: '해운대구 우동', hours: '10:00–21:00', quote: '창가 자리 브런치 강추', posts: 96, routes: 31, tone: '#E8D9C7', routeId: 'busan-sea' },
+  { id: 'dongbaek', area: 'busan', name: '동백섬', cat: '관광지', x: 56, y: 40, addr: '해운대구 우동', hours: '상시 개방', quote: '광안대교 뷰 포인트 숨은 명소', posts: 140, routes: 52, tone: '#CFE2C8', routeId: 'busan-sea' },
+  { id: 'gwangalli', area: 'busan', name: '광안리 해변', cat: '관광지', x: 40, y: 56, addr: '수영구 광안동', hours: '상시 개방', quote: '해 지고 나서 다리 조명 꼭 보세요', posts: 421, routes: 104, tone: '#C9DCEB', routeId: 'busan-sea' },
+  { id: 'millak', area: 'busan', name: '민락동 횟집', cat: '맛집', x: 48, y: 30, addr: '수영구 민락동', hours: '11:00–23:00', quote: '2층 오션뷰 자리에서 모둠회', posts: 77, routes: 24, tone: '#F1D4C8', routeId: 'busan-sea' },
+  { id: 'gukbap', area: 'busan', name: '수영 돼지국밥', cat: '맛집', x: 26, y: 34, addr: '수영구 수영동', hours: '24시간', quote: '해장으로 완벽', posts: 58, routes: 19, tone: '#F4DCD1', routeId: 'busan-sea' },
+  { id: 'hotel', area: 'busan', name: '광안 오션 스테이', cat: '숙소', x: 32, y: 48, addr: '수영구 광안동', hours: '체크인 15:00', quote: '오션뷰 객실에서 야경 감상', posts: 34, routes: 12, tone: '#D9DDF0', routeId: 'huinnyeoul' },
+  { id: 'rooftop', area: 'busan', name: '민락 루프탑 카페', cat: '카페', x: 52, y: 22, addr: '수영구 민락동', hours: '11:00–22:00', quote: '노을 질 때 루프탑 최고', posts: 63, routes: 17, tone: '#EADFCB', routeId: 'busan-sea' },
+].map(withCoords);
+
+// 내 여행 화면의 '동선 근처 추천 장소' (region = 루트의 지역과 같을 때만 보여줌)
 export const SUGGESTIONS = [
-  { id: '민락 루프탑 카페', name: '민락 루프탑 카페', cat: '카페', stay: '1시간', x: 48, y: 70, tone: '#EADFCB', why: '광안리에서 도보 8분 · 노을 명소' },
-  { id: '수영 돼지국밥', name: '수영 돼지국밥', cat: '맛집', stay: '40분', x: 24, y: 72, tone: '#F4DCD1', why: '동선 위 · 24시간 영업' },
-];
+  { id: '민락 루프탑 카페', region: '부산', name: '민락 루프탑 카페', cat: '카페', stay: '1시간', x: 48, y: 70, tone: '#EADFCB', why: '광안리에서 도보 8분 · 노을 명소' },
+  { id: '수영 돼지국밥', region: '부산', name: '수영 돼지국밥', cat: '맛집', stay: '40분', x: 24, y: 72, tone: '#F4DCD1', why: '동선 위 · 24시간 영업' },
+].map(withCoords);
 
 export const COMMENTS = [
   { id: 1, initial: '여', name: '@여행가고싶다', when: '2시간 전', text: '해동용궁사는 대중교통으로 가셨나요? 이동 시간이 궁금해요!', likes: 12, tone: '#E4DCCF' },

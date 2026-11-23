@@ -1,9 +1,9 @@
 import { Link, useSearchParams } from 'react-router-dom';
 import { ROUTES } from '../data.js';
-import { Avatar } from '../components/Photo.jsx';
+import { Avatar, asset } from '../components/Photo.jsx';
 import { BookmarkIcon, HeartIcon, PinIcon, SearchIcon } from '../components/Icons.jsx';
 
-const REGIONS = ['전체', '서울', '부산', '제주', '강원', '오사카'];
+const REGIONS = ['전체', '서울', '경기', '부산', '제주', '강원', '오사카'];
 const TYPES = [{ label: '전체', key: null }, { label: '여행 루트', key: '루트' }, { label: '게시물', key: '게시물' }];
 const THEMES = ['맛집', '카페', '관광지', '숙소', '바다', '야경'];
 const SORTS = { 인기순: (a, b) => b.likes - a.likes, 최신순: () => 0, '저장 많은 순': (a, b) => parseFloat(b.saves) - parseFloat(a.saves) };
@@ -27,11 +27,13 @@ export default function Explore() {
 
   const typeKey = TYPES.find((t) => t.label === type)?.key;
   const query = q.trim().toLowerCase();
+  const PINNED = 'yongin-myungsudang'; // 항상 맨 앞에 보여줄 루트
   const cards = ROUTES
     .filter((c) => region === '전체' || c.region === region)
     .filter((c) => !typeKey || c.kind === typeKey)
     .filter((c) => !query || [c.title, c.author, c.region, ...c.tags, ...c.places.map((p) => `${p.name} ${p.cat}`)].join(' ').toLowerCase().includes(query))
-    .sort(SORTS[sort]);
+    .sort(SORTS[sort])
+    .sort((a, b) => (b.id === PINNED) - (a.id === PINNED));
 
   return (
     <div className="container stack" style={{ padding: '40px 24px 72px', gap: 28 }}>
@@ -80,10 +82,11 @@ export default function Explore() {
         {cards.map((c) => (
           <article key={c.id} className="card route-card">
             <Link to={`/routes/${c.id}`} className="photo" style={{ background: c.tone, height: c.kind === '루트' ? 220 : 180 }}>
+              {c.images && <img className="photo__img" src={asset(c.images[0])} alt="" loading="lazy" />}
               <span className="photo__badge" style={c.kind === '루트' ? { background: 'var(--teal)', color: '#fff' } : undefined}>
                 {c.kind === '루트' ? `여행 루트 · ${c.places.length}곳` : '게시물'}
               </span>
-              <span className="photo__label">사진 · {c.photo}</span>
+              {!c.images && <span className="photo__label">사진 · {c.photo}</span>}
             </Link>
             <div className="route-card__body" style={{ padding: '16px 18px 18px' }}>
               <div className="row small teal bold" style={{ gap: 6 }}><PinIcon size={14} />{c.region} · 태그된 장소 {c.places.length}곳</div>

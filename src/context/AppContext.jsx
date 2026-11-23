@@ -14,6 +14,7 @@ function tripFromRoute(route) {
   });
   return {
     sourceId: route.id,
+    region: route.region,
     title: route.title,
     author: route.author,
     dates: '12월 20일 – 21일',
