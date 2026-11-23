@@ -19,7 +19,7 @@ export default function Home() {
   const navigate = useNavigate();
   const { startTrip, isSaved, toggleSave } = useApp();
   const [query, setQuery] = useState('');
-  const featured = getRoute('busan-sea');
+  const featured = getRoute('yongin-myungsudang');
   const popular = ROUTES.filter((r) => r.kind === '루트').slice(0, 6);
 
   // 원클릭 여행 시작 → 내 여행 일정으로 복사하고 내 여행 화면으로 이동
@@ -59,14 +59,14 @@ export default function Home() {
           <div className="stack" style={{ padding: '20px 24px 24px', gap: 14 }}>
             <div className="row" style={{ gap: 10 }}>
               <Avatar initial={featured.initial} tone="#FCEDE6" size={36} />
-              <div className="stack"><strong style={{ fontSize: 15 }}>{featured.author}</strong><span className="small muted">여행 크리에이터</span></div>
+              <div className="stack"><strong style={{ fontSize: 15 }}>{featured.author}</strong><span className="small muted">{featured.official ? 'aboutTrip 공식' : '여행 크리에이터'}</span></div>
             </div>
             <Link to={`/routes/${featured.id}`} className="route-card__title" style={{ fontSize: 20 }}>{featured.title}</Link>
             <div className="row wrap small" style={{ gap: 6, color: 'var(--ink-3)' }}>
               {featured.places.slice(0, 4).map((pl, i) => (
-                <span key={pl.id}>{i > 0 && <span aria-hidden="true">→ </span>}{pl.name.split(' ')[0]}</span>
+                <span key={pl.id}>{i > 0 && <span aria-hidden="true">→ </span>}{pl.short || pl.name.split(' ')[0]}</span>
               ))}
-              <span>→ …</span>
+              {featured.places.length > 4 && <span>→ …</span>}
             </div>
             <button type="button" className="btn btn--primary btn--lg btn--block" onClick={() => oneClick(featured.id)}>
               <BoltIcon />원클릭 여행 시작하기
