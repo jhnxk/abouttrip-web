@@ -25,7 +25,7 @@ function tripFromRoute(route) {
 export function AppProvider({ children }) {
   const [user, setUser] = useState(null);
   const [savedIds, setSavedIds] = useState(() => new Set());
-  const [trip, setTrip] = useState(() => tripFromRoute(getRoute('busan-sea')));
+  const [trip, setTrip] = useState(() => tripFromRoute(getRoute('yongin-myungsudang')));
 
   const value = useMemo(() => ({
     user,

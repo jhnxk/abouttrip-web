@@ -104,7 +104,7 @@ export default function RouteDetail() {
                 <li key={pl.id} className="timeline__item">
                   <div className="timeline__rail"><span className="timeline__num">{i + 1}</span></div>
                   <div className="card place-card">
-                    <Photo tone={pl.tone} height={72} className="thumb" />
+                    <Photo tone={pl.tone} src={pl.image} height={72} className="thumb" />
                     <div className="stack" style={{ flex: '1 1 240px', minWidth: 0, gap: 4 }}>
                       <div className="row wrap" style={{ gap: 8 }}><strong>{pl.name}</strong><span className="badge" style={{ background: 'var(--chip)', color: 'var(--ink-3)', borderRadius: 6, padding: '2px 8px' }}>{pl.cat}</span></div>
                       {pl.memo && <span style={{ fontSize: 14, color: 'var(--muted)', lineHeight: 1.6 }}>{pl.memo}</span>}

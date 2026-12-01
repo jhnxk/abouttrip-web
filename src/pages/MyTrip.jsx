@@ -95,7 +95,7 @@ export default function MyTrip() {
               <li key={p.id} className="stack">
                 <div className="trip-item">
                   <span className="timeline__num" style={{ width: 34, height: 34, flex: '0 0 34px', background: CATEGORY[p.cat]?.color }}>{i + 1}</span>
-                  <Photo tone={p.tone} height={52} className="thumb" />
+                  <Photo tone={p.tone} src={p.image} height={52} className="thumb" />
                   <span className="stack" style={{ gap: 2, minWidth: 0, flex: '1 1 auto' }}>
                     <strong style={{ fontSize: 15 }}>{p.name}</strong>
                     <span style={{ fontSize: 12 }} className="muted">{p.cat} · {p.stay}</span>

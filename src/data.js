@@ -17,6 +17,25 @@ export const COORDS = {
   '엄마손칼국수 엄칼': { lat: 37.3359, lng: 127.2515 },
   '로텐토르테': { lat: 37.3353, lng: 127.2556 },
   '올댓Allthat 생크림카스테라': { lat: 37.3366, lng: 127.2502 },
+  // 용인 에버랜드 (경기 용인시 처인구 포곡읍 에버랜드로 199) — 파크 안 위치는 대략값
+  '먼작귀 굿즈샵 & 포토존': { lat: 37.2919, lng: 127.2016 },
+  '아메리칸 어드벤처': { lat: 37.2946, lng: 127.1992 },
+  '버거카페 아메리카': { lat: 37.2951, lng: 127.1986 },
+  '판다월드 & 사파리월드': { lat: 37.2934, lng: 127.2074 },
+  '티익스프레스': { lat: 37.2984, lng: 127.2061 },
+  '로얄 쥬빌리 캐로셀': { lat: 37.2955, lng: 127.2031 },
+  '홀랜드 빌리지': { lat: 37.2961, lng: 127.2042 },
+  '포시즌스 가든': { lat: 37.2963, lng: 127.2027 },
+  '스카이크루즈 · 정문': { lat: 37.2925, lng: 127.2021 },
+  // 용인 겨울 데이트 (대략값 — Plus Code로 정확히 바꿔주세요)
+  '문아트그라운드 뮤지엄': { lat: 37.3335, lng: 127.2400 },
+  '보정동 카페거리': { lat: 37.3211, lng: 127.1101 },
+  '백남준아트센터': { lat: 37.2687, lng: 127.1104 },
+  '로만바스': { lat: 37.2555, lng: 127.2240 },
+  '고기리 막국수': { lat: 37.3378, lng: 127.0620 },
+  '용인중앙시장 순대골목': { lat: 37.2348, lng: 127.2070 },
+  '어 로프 슬라이스 피스': { lat: 37.2470, lng: 127.2150 },
+  '칼리오페': { lat: 37.2392, lng: 127.1955 },
   // 부산
   '해운대 해수욕장': { lat: 35.1587, lng: 129.1604 },
   '해리단길 브런치 카페': { lat: 35.1650, lng: 129.1585 },
@@ -82,6 +101,45 @@ export const ROUTES = [
       p('엄마손칼국수 엄칼', '맛집', 48, 34, '#F1D4C8', { short: '엄마손칼국수', stay: '1시간', memo: '들깨 칼국수부터 야채전까지 따뜻하게 즐길 수 있는 곳', addr: '경기 용인시 처인구 모현읍 왕산리 794-10' }),
       p('로텐토르테', '카페', 66, 50, '#EADFCB', { stay: '40분', memo: '갓 구운 수제 케이크를 즐길 수 있는 곳 (12월 12일부터 영업 종료 예정)', addr: '경기 용인시 처인구 모현읍 왕산리 490' }),
       p('올댓Allthat 생크림카스테라', '카페', 82, 28, '#F4DCD1', { short: '올댓 카스테라', stay: '30분', memo: '생크림 카스테라와 아이스크림 브륄레가 대표 메뉴인 베이커리', addr: '경기 용인시 처인구 모현읍 왕산리 794-2' }),
+    ],
+  },
+  {
+    id: 'everland-holiday-wish', kind: '루트', region: '경기', title: '에버랜드 먼작귀 홀리데이 위시 하루 코스',
+    author: '@abouttrip26', initial: 'A', authorTone: '#D6E7CF', creator: true, official: true,
+    likes: 1800, saves: '990', tone: '#D9C6E8', photo: '에버랜드 홀리데이 위시',
+    images: ['images/everland-1.jpg', 'images/everland-2.jpg', 'images/everland-3.jpg', 'images/everland-4.jpg'],
+    days: '하루', move: '도보', visited: '2026년 12월 · aboutTrip 인스타그램 게시물',
+    desc: '12/19 개막! 에버랜드 겨울 축제 \'홀리데이 위시\'(2026.12.19~2027.3.24)에 먼작귀가 온다. 캐리비안 베이에서도 \'윈터 스파 캐비\'(2026.12.3~2027.3.1)를 진행해요. 낮에는 어트랙션과 실내 코스, 밤에는 조명과 불꽃놀이까지 즐기는 에버랜드 하루 코스예요.',
+    tags: ['에버랜드', '먼작귀', '홀리데이위시', '겨울축제', '용인여행'],
+    places: [
+      p('먼작귀 굿즈샵 & 포토존', '관광지', 18, 72, '#E7DDF2', { short: '먼작귀 굿즈샵', stay: '40분', memo: '[낮] 홀리데이 위시 먼작귀 굿즈샵과 포토존', addr: '경기 용인시 처인구 포곡읍 에버랜드로 199' }),
+      p('아메리칸 어드벤처', '관광지', 12, 46, '#F1D4C8', { stay: '1시간 30분', memo: '[낮] 대기 짧은 오전에는 무조건 스릴 어트랙션!', addr: '에버랜드 아메리칸 어드벤처' }),
+      p('버거카페 아메리카', '맛집', 8, 40, '#F4DCD1', { stay: '1시간', memo: '[낮] 점심 · 아메리칸 어드벤처 안', addr: '에버랜드 아메리칸 어드벤처' }),
+      p('판다월드 & 사파리월드', '관광지', 86, 62, '#CFE2C8', { stay: '1시간 30분', memo: '[낮] 추위를 피해 실내 판다월드 & 난방 와일드 트램 사파리로', addr: '에버랜드 주토피아' }),
+      p('티익스프레스', '관광지', 74, 14, '#C9DCEB', { stay: '1시간', memo: '[낮] 에버랜드 필수 코스! 하지만 겨울에는 꼭 운영 여부 확인하기', addr: '에버랜드 유러피언 어드벤처' }),
+      p('로얄 쥬빌리 캐로셀', '관광지', 46, 40, '#F1E3CF', { stay: '30분', image: 'images/place-carousel.jpg', memo: '[밤] 조명이 켜지는 오후 5시 전후! 회전목마 앞에서 인생샷', addr: '에버랜드' }),
+      p('홀랜드 빌리지', '맛집', 58, 32, '#EADFCB', { stay: '1시간', memo: '[밤] 포시즌스 가든 바로 옆에서 바비큐 플래터·치킨·맥주로 저녁', addr: '에버랜드' }),
+      p('포시즌스 가든', '관광지', 50, 26, '#D9DDF0', { stay: '1시간', memo: '[밤] 매직 인 더 스카이 · 크리스마스 트리와 불꽃놀이 감상', addr: '에버랜드' }),
+      p('스카이크루즈 · 정문', '관광지', 28, 78, '#D5E3EC', { stay: '20분', memo: '[밤] 스카이크루즈 상행 타고 정문 퇴장!', addr: '에버랜드' }),
+    ],
+  },
+  {
+    id: 'yongin-winter-date', kind: '루트', region: '경기', title: '용인 겨울 데이트 코스',
+    author: '@abouttrip26', initial: 'A', authorTone: '#D6E7CF', creator: true, official: true,
+    likes: 1600, saves: '970', tone: '#3B3F2A', photo: '용인 겨울 데이트',
+    images: ['images/yongin-winter-1.jpg', 'images/yongin-winter-2.jpg', 'images/yongin-winter-3.jpg'],
+    days: '하루', move: '자동차', visited: '2026년 12월 · aboutTrip 인스타그램 게시물',
+    desc: '에버랜드 근처 용인, 겨울 데이트 이렇게만 다녀오세요! 실내 전시와 크리스마스 조명 거리, 뜨끈한 찜질방까지 추운 날에도 즐길 수 있는 겨울 놀거리와 카페 & 맛집을 모았어요.',
+    tags: ['용인여행', '겨울데이트', '실내데이트', '용인맛집', '용인카페'],
+    places: [
+      p('문아트그라운드 뮤지엄', '관광지', 70, 18, '#3B3F2A', { stay: '1시간 30분', image: 'images/place-moonart.jpg', memo: '다양한 공간과 전시를 즐길 수 있는 곳', addr: '용인시 처인구 모현읍 문형동림로101번길 37' }),
+      p('보정동 카페거리', '카페', 22, 30, '#2E2A3B', { stay: '1시간', image: 'images/place-bojeong.jpg', memo: '해 질 녘 크리스마스 조명이 켜지면 유럽 골목처럼 변하는 곳', addr: '용인시 기흥구 보정동' }),
+      p('백남준아트센터', '관광지', 24, 62, '#2A1E1E', { stay: '1시간 30분', image: 'images/place-paiknamjune.jpg', memo: '〈별, 괘〉 전시중!', addr: '용인시 기흥구 백남준로 10' }),
+      p('로만바스', '관광지', 76, 58, '#6B5B4E', { stay: '2시간', image: 'images/place-romanbath.jpg', memo: '추운 겨울에는 뜨끈한 찜질방으로', addr: '용인시 처인구 지삼로 470-3' }),
+      p('고기리 막국수', '맛집', 8, 26, '#B8A48C', { stay: '1시간', image: 'images/place-gogiri.jpg', memo: '웨이팅해서라도 먹는 들기름 막국수 원조', addr: '용인시 수지구 이종무로 593-4' }),
+      p('용인중앙시장 순대골목', '맛집', 66, 82, '#C9B9A6', { stay: '1시간', image: 'images/place-sundae.jpg', memo: '단돈 만 원으로 뜨끈한 순대국밥 한 그릇', addr: '용인시 처인구 김량장동 133-37' }),
+      p('어 로프 슬라이스 피스', '카페', 80, 72, '#C8B8A6', { stay: '1시간', image: 'images/place-loafslice.jpg', memo: '놀이공원 컨셉의 초대형 빵집', addr: '용인시 처인구 백령로 47' }),
+      p('칼리오페', '카페', 60, 74, '#D8C3B8', { stay: '1시간', image: 'images/place-calliope.jpg', memo: '그리스 신전에 들어온 듯한 초대형 카페', addr: '용인시 처인구 역북동 89-29' }),
     ],
   },
   {
@@ -202,6 +260,8 @@ export const getRoute = (id) => ROUTES.find((r) => r.id === id);
 
 export const CREATORS = [
   { initial: 'A', name: '@abouttrip26', tag: 'aboutTrip 공식', course: '용인 명수당 단풍 데이트 코스', tone: '#D6E7CF', routeId: 'yongin-myungsudang', image: 'images/myungsudang-1.jpg' },
+  { initial: 'A', name: '@abouttrip26', tag: 'aboutTrip 공식', course: '에버랜드 먼작귀 홀리데이 위시 코스', tone: '#D9C6E8', routeId: 'everland-holiday-wish', image: 'images/everland-1.jpg' },
+  { initial: 'A', name: '@abouttrip26', tag: 'aboutTrip 공식', course: '용인 겨울 데이트 코스', tone: '#3B3F2A', routeId: 'yongin-winter-date', image: 'images/yongin-winter-1.jpg' },
   { initial: '바', name: '@바다보러가자', tag: '바다·해변 여행', course: '부산 해안선 따라 1박 2일', tone: '#CBE0E8', routeId: 'busan-sea' },
   { initial: '먹', name: '@먹고또먹고', tag: '맛집 크리에이터', course: '오사카 현지인 맛집 9곳', tone: '#F4DCD1', routeId: 'osaka-food' },
   { initial: '귤', name: '@귤밭여행', tag: '제주 감성 여행', course: '제주 동쪽 숨은 카페 코스', tone: '#D6E7CF', routeId: 'jeju-east' },
@@ -220,6 +280,14 @@ export const STEPS = [
 export const MAP_AREAS = [
   { id: 'busan', label: '부산 해운대·광안리' },
   { id: 'yongin', label: '용인 명수당 일대' },
+  { id: 'everland', label: '용인 에버랜드' },
+  { id: 'yongin-winter', label: '용인 겨울 데이트' },
+  { id: 'seongsu', label: '서울 성수·서울숲' },
+  { id: 'jongno', label: '서울 종로·익선동' },
+  { id: 'gangwon', label: '강원 강릉·양양' },
+  { id: 'jeju-east', label: '제주 동쪽' },
+  { id: 'jeju-west', label: '제주 서쪽' },
+  { id: 'osaka', label: '일본 오사카' },
 ];
 
 // 지도 화면 장소 (area = 위 지역 id)
@@ -228,6 +296,22 @@ export const MAP_PLACES = [
   { id: 'eomkal', area: 'yongin', name: '엄마손칼국수 엄칼', cat: '맛집', x: 48, y: 34, addr: '용인시 처인구 모현읍 왕산리 794-10', hours: '영업시간 확인 필요', quote: '들깨 칼국수부터 야채전까지 따뜻하게', posts: 1, routes: 1, tone: '#F1D4C8', routeId: 'yongin-myungsudang' },
   { id: 'rotentorte', area: 'yongin', name: '로텐토르테', cat: '카페', x: 66, y: 50, addr: '용인시 처인구 모현읍 왕산리 490', hours: '12월 12일부터 영업 종료 예정', quote: '갓 구운 수제 케이크', posts: 1, routes: 1, tone: '#EADFCB', routeId: 'yongin-myungsudang' },
   { id: 'allthat', area: 'yongin', name: '올댓Allthat 생크림카스테라', cat: '카페', x: 82, y: 28, addr: '용인시 처인구 모현읍 왕산리 794-2', hours: '영업시간 확인 필요', quote: '생크림 카스테라와 아이스크림 브륄레', posts: 1, routes: 1, tone: '#F4DCD1', routeId: 'yongin-myungsudang' },
+  { id: 'ev-goods', area: 'everland', name: '먼작귀 굿즈샵 & 포토존', cat: '관광지', x: 18, y: 72, addr: '에버랜드 (처인구 포곡읍 에버랜드로 199)', hours: '운영 시간 확인 필요', quote: '홀리데이 위시 먼작귀 굿즈샵과 포토존', posts: 1, routes: 1, tone: '#E7DDF2', routeId: 'everland-holiday-wish' },
+  { id: 'ev-american', area: 'everland', name: '아메리칸 어드벤처', cat: '관광지', x: 12, y: 46, addr: '에버랜드 (처인구 포곡읍 에버랜드로 199)', hours: '운영 시간 확인 필요', quote: '대기 짧은 오전에는 무조건 스릴 어트랙션!', posts: 1, routes: 1, tone: '#F1D4C8', routeId: 'everland-holiday-wish' },
+  { id: 'ev-burger', area: 'everland', name: '버거카페 아메리카', cat: '맛집', x: 8, y: 40, addr: '에버랜드 (처인구 포곡읍 에버랜드로 199)', hours: '운영 시간 확인 필요', quote: '아메리칸 어드벤처에서 점심', posts: 1, routes: 1, tone: '#F4DCD1', routeId: 'everland-holiday-wish' },
+  { id: 'ev-zootopia', area: 'everland', name: '판다월드 & 사파리월드', cat: '관광지', x: 86, y: 62, addr: '에버랜드 (처인구 포곡읍 에버랜드로 199)', hours: '운영 시간 확인 필요', quote: '실내 판다월드 & 난방 와일드 트램 사파리', posts: 1, routes: 1, tone: '#CFE2C8', routeId: 'everland-holiday-wish' },
+  { id: 'ev-texpress', area: 'everland', name: '티익스프레스', cat: '관광지', x: 74, y: 14, addr: '에버랜드 (처인구 포곡읍 에버랜드로 199)', hours: '운영 시간 확인 필요', quote: '겨울에는 꼭 운영 여부 확인하기', posts: 1, routes: 1, tone: '#C9DCEB', routeId: 'everland-holiday-wish' },
+  { id: 'ev-carousel', area: 'everland', name: '로얄 쥬빌리 캐로셀', cat: '관광지', x: 46, y: 40, addr: '에버랜드 (처인구 포곡읍 에버랜드로 199)', hours: '운영 시간 확인 필요', quote: '조명이 켜지는 오후 5시 전후 인생샷', posts: 1, routes: 1, tone: '#F1E3CF', image: 'images/place-carousel.jpg', routeId: 'everland-holiday-wish' },
+  { id: 'ev-holland', area: 'everland', name: '홀랜드 빌리지', cat: '맛집', x: 58, y: 32, addr: '에버랜드 (처인구 포곡읍 에버랜드로 199)', hours: '운영 시간 확인 필요', quote: '바비큐 플래터·치킨·맥주로 저녁', posts: 1, routes: 1, tone: '#EADFCB', routeId: 'everland-holiday-wish' },
+  { id: 'ev-fourseasons', area: 'everland', name: '포시즌스 가든', cat: '관광지', x: 50, y: 26, addr: '에버랜드 (처인구 포곡읍 에버랜드로 199)', hours: '운영 시간 확인 필요', quote: '크리스마스 트리와 불꽃놀이 감상', posts: 1, routes: 1, tone: '#D9DDF0', routeId: 'everland-holiday-wish' },
+  { id: 'yw-moonart', area: 'yongin-winter', name: '문아트그라운드 뮤지엄', cat: '관광지', x: 70, y: 18, addr: '용인시 처인구 모현읍 문형동림로101번길 37', hours: '운영 시간 확인 필요', quote: '다양한 공간과 전시를 즐길 수 있는 곳', posts: 1, routes: 1, tone: '#3B3F2A', image: 'images/place-moonart.jpg', routeId: 'yongin-winter-date' },
+  { id: 'yw-bojeong', area: 'yongin-winter', name: '보정동 카페거리', cat: '카페', x: 22, y: 30, addr: '용인시 기흥구 보정동', hours: '운영 시간 확인 필요', quote: '크리스마스 조명이 켜지면 유럽 골목처럼', posts: 1, routes: 1, tone: '#2E2A3B', image: 'images/place-bojeong.jpg', routeId: 'yongin-winter-date' },
+  { id: 'yw-paik', area: 'yongin-winter', name: '백남준아트센터', cat: '관광지', x: 24, y: 62, addr: '용인시 기흥구 백남준로 10', hours: '운영 시간 확인 필요', quote: '〈별, 괘〉 전시중!', posts: 1, routes: 1, tone: '#2A1E1E', image: 'images/place-paiknamjune.jpg', routeId: 'yongin-winter-date' },
+  { id: 'yw-romanbath', area: 'yongin-winter', name: '로만바스', cat: '관광지', x: 76, y: 58, addr: '용인시 처인구 지삼로 470-3', hours: '운영 시간 확인 필요', quote: '추운 겨울에는 뜨끈한 찜질방으로', posts: 1, routes: 1, tone: '#6B5B4E', image: 'images/place-romanbath.jpg', routeId: 'yongin-winter-date' },
+  { id: 'yw-gogiri', area: 'yongin-winter', name: '고기리 막국수', cat: '맛집', x: 8, y: 26, addr: '용인시 수지구 이종무로 593-4', hours: '운영 시간 확인 필요', quote: '웨이팅해서라도 먹는 들기름 막국수 원조', posts: 1, routes: 1, tone: '#B8A48C', image: 'images/place-gogiri.jpg', routeId: 'yongin-winter-date' },
+  { id: 'yw-sundae', area: 'yongin-winter', name: '용인중앙시장 순대골목', cat: '맛집', x: 66, y: 82, addr: '용인시 처인구 김량장동 133-37', hours: '운영 시간 확인 필요', quote: '단돈 만 원으로 뜨끈한 순대국밥', posts: 1, routes: 1, tone: '#C9B9A6', image: 'images/place-sundae.jpg', routeId: 'yongin-winter-date' },
+  { id: 'yw-loaf', area: 'yongin-winter', name: '어 로프 슬라이스 피스', cat: '카페', x: 80, y: 72, addr: '용인시 처인구 백령로 47', hours: '운영 시간 확인 필요', quote: '놀이공원 컨셉의 초대형 빵집', posts: 1, routes: 1, tone: '#C8B8A6', image: 'images/place-loafslice.jpg', routeId: 'yongin-winter-date' },
+  { id: 'yw-calliope', area: 'yongin-winter', name: '칼리오페', cat: '카페', x: 60, y: 74, addr: '용인시 처인구 역북동 89-29', hours: '운영 시간 확인 필요', quote: '그리스 신전에 들어온 듯한 초대형 카페', posts: 1, routes: 1, tone: '#D8C3B8', image: 'images/place-calliope.jpg', routeId: 'yongin-winter-date' },
   { id: 'haeundae', area: 'busan', name: '해운대 해수욕장', cat: '관광지', x: 74, y: 22, addr: '해운대구 우동', hours: '상시 개방', quote: '아침 산책하기 제일 좋은 시간은 7시!', posts: 312, routes: 88, tone: '#BFD9E2', routeId: 'busan-sea' },
   { id: 'haeridan', area: 'busan', name: '해리단길 카페', cat: '카페', x: 62, y: 14, addr: '해운대구 우동', hours: '10:00–21:00', quote: '창가 자리 브런치 강추', posts: 96, routes: 31, tone: '#E8D9C7', routeId: 'busan-sea' },
   { id: 'dongbaek', area: 'busan', name: '동백섬', cat: '관광지', x: 56, y: 40, addr: '해운대구 우동', hours: '상시 개방', quote: '광안대교 뷰 포인트 숨은 명소', posts: 140, routes: 52, tone: '#CFE2C8', routeId: 'busan-sea' },
@@ -237,6 +321,32 @@ export const MAP_PLACES = [
   { id: 'hotel', area: 'busan', name: '광안 오션 스테이', cat: '숙소', x: 32, y: 48, addr: '수영구 광안동', hours: '체크인 15:00', quote: '오션뷰 객실에서 야경 감상', posts: 34, routes: 12, tone: '#D9DDF0', routeId: 'huinnyeoul' },
   { id: 'rooftop', area: 'busan', name: '민락 루프탑 카페', cat: '카페', x: 52, y: 22, addr: '수영구 민락동', hours: '11:00–22:00', quote: '노을 질 때 루프탑 최고', posts: 63, routes: 17, tone: '#EADFCB', routeId: 'busan-sea' },
 ].map(withCoords);
+
+
+// 루트·게시물에 들어 있는 장소 중 위 목록에 없는 장소를 지도에 자동으로 추가
+// (루트 id → 지도 지역 id. 새 루트를 만들면 여기에 한 줄 추가하면 돼요)
+const ROUTE_AREA = {
+  'busan-sea': 'busan', huinnyeoul: 'busan',
+  'seongsu-cafe': 'seongsu', 'seongsu-rain': 'seongsu',
+  'jongno-old': 'jongno',
+  'gangwon-surf': 'gangwon', 'yangyang-sunset': 'gangwon',
+  'jeju-east': 'jeju-east', 'jeju-west': 'jeju-west',
+  'osaka-food': 'osaka', kuromon: 'osaka',
+};
+ROUTES.forEach((r) => {
+  const area = ROUTE_AREA[r.id];
+  if (!area) return;
+  r.places.forEach((pl) => {
+    if (typeof pl.lat !== 'number') return; // 좌표가 없는 장소는 건너뜀
+    const same = MAP_PLACES.find((m) => m.name === pl.name || (m.lat === pl.lat && m.lng === pl.lng));
+    if (same) { if (same.auto && same.routeId !== r.id) { same.routes += 1; same.posts += 1; } return; }
+    MAP_PLACES.push({
+      id: 'auto-' + pl.name, auto: true, area, name: pl.name, cat: pl.cat, x: pl.x, y: pl.y, lat: pl.lat, lng: pl.lng,
+      addr: pl.addr || MAP_AREAS.find((a) => a.id === area).label, hours: '운영 시간 확인 필요',
+      quote: pl.memo || r.title, posts: 1, routes: 1, tone: pl.tone, image: pl.image, routeId: r.id,
+    });
+  });
+});
 
 // 내 여행 화면의 '동선 근처 추천 장소' (region = 루트의 지역과 같을 때만 보여줌)
 export const SUGGESTIONS = [

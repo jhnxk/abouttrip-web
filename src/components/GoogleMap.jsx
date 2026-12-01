@@ -43,12 +43,15 @@ function markerElement(place, index, { mode, labels, colorByCategory }) {
 export default function GoogleMap({
   places, mode = 'route', labels = false, colorByCategory = false,
   selectedId, onSelect, height, className = '', fallback = null, children,
+  fitPlaces, fitKey: fitKeyProp, onIdle,
 }) {
   const boxRef = useRef(null);
   const mapRef = useRef(null);
-  const drawn = useRef({ markers: new Map(), line: null, fitKey: '' });
+  const drawn = useRef({ markers: new Map(), line: null, fitKey: '', auto: true });
   const onSelectRef = useRef(onSelect);
   onSelectRef.current = onSelect;
+  const onIdleRef = useRef(onIdle);
+  onIdleRef.current = onIdle;
   const [status, setStatus] = useState(hasGoogleKey ? 'loading' : 'off');
 
   // 1) 스크립트를 불러오고 지도를 만든다
@@ -65,6 +68,17 @@ export default function GoogleMap({
           center: { lat: 36.4, lng: 127.9 }, zoom: 7, mapId: MAP_ID,
           disableDefaultUI: true, zoomControl: true, clickableIcons: false,
           gestureHandling: 'cooperative',
+        });
+        // 지도가 멈출 때마다 지금 보이는 영역을 알려준다 (사용자가 직접 움직였는지도 함께)
+        const st = drawn.current;
+        mapRef.current.addListener('dragstart', () => { st.auto = false; });
+        mapRef.current.addListener('idle', () => {
+          const byUser = !st.auto;
+          st.auto = false;
+          const b = mapRef.current.getBounds();
+          if (!b) return;
+          const ne = b.getNorthEast(), sw = b.getSouthWest();
+          onIdleRef.current?.({ n: ne.lat(), e: ne.lng(), s: sw.lat(), w: sw.lng() }, byUser);
         });
         setStatus('ready');
       })
@@ -101,19 +115,22 @@ export default function GoogleMap({
     }
 
     // 장소 구성이 바뀌었을 때만 화면을 맞춘다 (순서만 바뀌면 그대로)
-    const fitKey = pts.map((p) => p.id).sort().join('|');
-    if (fitKey !== st.fitKey && pts.length) {
+    // fitPlaces가 있으면 그 장소들에 맞추고, fitKey가 바뀔 때만 다시 맞춘다
+    const fitPts = fitPlaces ? fitPlaces.filter((p) => typeof p.lat === 'number' && typeof p.lng === 'number') : pts;
+    const fitKey = fitKeyProp ?? fitPts.map((p) => p.id).sort().join('|');
+    if (fitKey !== st.fitKey && fitPts.length) {
       st.fitKey = fitKey;
-      if (pts.length === 1) {
-        map.setCenter({ lat: pts[0].lat, lng: pts[0].lng });
+      st.auto = true;
+      if (fitPts.length === 1) {
+        map.setCenter({ lat: fitPts[0].lat, lng: fitPts[0].lng });
         map.setZoom(15);
       } else {
         const bounds = new g.LatLngBounds();
-        pts.forEach((p) => bounds.extend({ lat: p.lat, lng: p.lng }));
+        fitPts.forEach((p) => bounds.extend({ lat: p.lat, lng: p.lng }));
         map.fitBounds(bounds, 64);
       }
     }
-  }, [status, places, mode, labels, colorByCategory]);
+  }, [status, places, mode, labels, colorByCategory, fitPlaces, fitKeyProp]);
 
   // 3) 선택한 장소 강조 + 지도 가운데로
   useEffect(() => {
@@ -122,8 +139,10 @@ export default function GoogleMap({
       const on = id === selectedId;
       m.content.classList.toggle('is-on', on);
       m.zIndex = on ? 10 : 1;
-      if (on) mapRef.current.panTo(m.position);
+      // 선택이 바뀌었을 때만 지도를 옮긴다 (지도를 끌어 옮기는 중에 되돌아가지 않게)
+      if (on && drawn.current.panned !== selectedId) { drawn.current.auto = true; mapRef.current.panTo(m.position); }
     });
+    drawn.current.panned = selectedId;
   }, [status, selectedId, places]);
 
   if (status === 'off' || status === 'failed') return fallback;
