@@ -28,7 +28,7 @@ jobs:
           VITE_GOOGLE_MAPS_MAP_ID: ${{ secrets.GOOGLE_MAPS_MAP_ID }}
       - run: cp dist/index.html dist/404.html   # 새로고침해도 화면이 안 깨지게
       - uses: actions/configure-pages@v5
-      - uses: actions/upload-pages-artifact@v3
+      - uses: actions/upload-pages-artifact@v4
         with:
           path: dist
       - id: deployment
